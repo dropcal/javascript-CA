@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        /* General page styling */
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f6f9ff, #e3f2fd);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2b6cb0;
+            margin-top: 20px;
+            font-size: 2rem;
+        }
+
+        /* Container styling */
+        div {
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            margin: 15px 0;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        div:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Paragraph headers */
+        p:first-of-type {
+            font-weight: 600;
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+
+        /* Input fields */
+        input,
+        select {
+            padding: 10px;
+            width: 80%;
+            border: 2px solid #cfd8dc;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #1a73e8;
+        }
+
+        /* Buttons */
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #1557b0;
+            transform: translateY(-1px);
+        }
+
+        /* Result text */
+        p[id*="Result"],
+        #displayLowercase {
+            font-size: 1rem;
+            color: #333;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Make it responsive */
+        @media (max-width: 600px) {
+            div {
+                width: 95%;
+                padding: 15px;
+            }
+
+            input,
+            select {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- converting to lowercase -->
+    <div>
+        <p>CONVERT TO LOWERCASE</p>
+        <input type="text" id="lowercaseInput">
+        <button onclick="convertToLowercase()"> Enter Book </button>
+        <p id="displayLowercase"></p>
+    </div>
+
+    <!-- Trim Spaces -->
+    <div>
+        <p>Trim Spaces</p>
+        <input type="text" id="trimspacesinput">
+        <button onclick="trimExtraSpaces()"> Trim</button>
+        <p id="displayTrimExtraSpacesResult"></p>
+    </div>
+
+    <!-- Even Items Discount -->
+    <div>
+        <p>Even Items Discount</p>
+        <input type="number" id="evenitemsinput">
+        <button onclick="evenItemsDiscount()">Check for discount</button>
+        <p id="displayEvenItemsDiscountResult"></p>
+
+    </div>
+
+    <!-- wether detector -->
+    <div>
+        <p>Weather system</p>
+        <input type="number" id="wethersystemdegres">
+        <button onclick="wetherSystemDegres()">Check for wetherSystemDegres</button>
+        <p id="displaywetherSystemDegresResult"></p>
+    </div>
+
+    <!-- BMI Calculator -->
+    <div>
+        <p>BMI Calculator</p>
+        <div>
+            <input type="number" id="heightInput">
+            <input type="number" id="weightInput">
+        </div>
+        <button onclick="bmiCalculator()">Calculate</button>
+        <p id="bmiResult"></p>
+    </div>
+
+    <!-- UserName Validator -->
+     <div>
+        <p>Username Validator</p>
+        <input type="text">
+        <button id="check">Check UserName</button>
+        <p id="checkUsername"></p>
+     </div>
+
+    <!-- Weight checker -->
+    <div>
+        <p>Luggage Weight Checker</p>
+        <input type="number" placeholder="Enter weight" id="weightCheckerInput">
+        <button onclick="weightChecker()">Check</button>
+        <p id="weightCheckerResult"></p>
+    </div>
+
+    <!-- Email checker -->
+    <div>
+        <p>School Email Checker</p>
+        <input type="text" id="emailInput" placeholder="Enter your email">
+        <button onclick="emailChecker()">Check email</button>
+        <p id="emailCheckerResult"></p>
+    </div>
+
+
+    <!-- Grade checker -->
+    <div>
+        <p>Grade Checker</p>
+        <input type="number" id="gradeInput" placeholder="Enter your score">
+        <button onclick="gradeChecker()">Check email</button>
+        <p id="gradeCheckerResult"></p>
+    </div>
+
+    <!-- Discount Price -->
+    <div>
+        <p>Discout Checker</p>
+        <input type="number" placeholder="Enter the price of your goods" id="priceofgoods">
+        <button onclick="discountChecker()">Check for discount</button>
+        <p id="discountPriceResult"></p>
+    </div>
+
+    <!-- Course checker -->
+    <div>
+        <p>Course Match</p>
+        <select name="Courses" id="course">
+            <option value="medicine">medicine</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Sciences">Sciences</option>
+            <option value="Arts">Arts</option>
+        </select>
+        <input type="number" placeholder="Enter jamb score" id="jambInput">
+        <button onclick="courseChecker()">Check eligibilty</button>
+        <p id="courseCheckerResult"></p>
+    </div>
+
+    <!-- Inec System -->
+     <div>
+        <p>Inec System</p>
+        <input type="number" id="inecsysteminput">
+        <button onclick="inecSystem()">Check Eligibility</button>
+        <p id="checkEligibilityResult"></p>
+     </div>
+</body>
+<script src="script.js">
+</script>
+
+</html>
